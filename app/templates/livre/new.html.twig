@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un livre - Ma Bibliothèque{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+
+        <h1 class="h2 text-primary">
+            <i class="bi bi-plus-circle me-2"></i>
+            Ajouter un livre
+        </h1>
+
+        <p class="text-muted">
+            Complétez les informations du nouvel ouvrage.
+        </p>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-header py-3">
+            Informations du livre
+        </div>
+
+        <div class="card-body p-4">
+
+            {{ form_start(form) }}
+
+                {{ form_row(form.titre) }}
+
+                {{ form_row(form.auteur) }}
+
+                {{ form_row(form.isbn) }}
+
+                {{ form_row(form.anneePublication) }}
+
+                {{ form_row(form.categorie) }}
+
+                <div class="d-flex gap-2 mt-4">
+
+                    {{ form_widget(form.submit) }}
+
+                    <a href="{{ path('app_livre_index') }}"
+                       class="btn btn-outline-secondary mt-3">
+                        Annuler
+                    </a>
+
+                </div>
+
+            {{ form_end(form) }}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

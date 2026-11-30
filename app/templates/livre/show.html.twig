@@ -1,0 +1,168 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ livre.titre }} - Ma Bibliothèque{% endblock %}
+
+{% block body %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">
+                <i class="bi bi-book-half me-2"></i>
+                Détail du livre
+            </h1>
+            <p class="text-muted mb-0">Informations et historique des emprunts</p>
+        </div>
+
+        <a href="{{ path('app_livre_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Retour aux livres
+        </a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">{{ livre.titre }}</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <strong>Auteur :</strong>
+                    <p>{{ livre.auteur }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>ISBN :</strong>
+                    <p>{{ livre.isbn }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Année de publication :</strong>
+                    <p>{{ livre.anneePublication ?? 'Non renseignée' }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Catégorie :</strong>
+                    <p>{{ livre.categorie.nom }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Disponibilité :</strong>
+                    <p>
+                        {% if empruntEnCours %}
+                            <span class="badge bg-warning text-dark">
+                                <i class="bi bi-clock-history me-1"></i>
+                                Emprunté
+                            </span>
+                        {% else %}
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle me-1"></i>
+                                Disponible
+                            </span>
+                        {% endif %}
+                    </p>
+                </div>
+
+            </div>
+
+            <a href="{{ path('app_livre_edit', {id: livre.id}) }}"
+               class="btn btn-primary">
+                <i class="bi bi-pencil me-1"></i>
+                Modifier le livre
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4 class="mb-0">
+                <i class="bi bi-clock-history me-2"></i>
+                Historique des emprunts
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            {% if historiqueEmprunts is empty %}
+
+                <div class="alert alert-info mb-0">
+                    Aucun emprunt enregistré pour ce livre.
+                </div>
+
+            {% else %}
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Adhérent</th>
+                                <th>Date d'emprunt</th>
+                                <th>Retour prévu</th>
+                                <th>Retour effectif</th>
+                                <th>Statut</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for emprunt in historiqueEmprunts %}
+                                <tr>
+                                    <td>
+                                        <a href="{{ path('app_adherent_show', {id: emprunt.adherent.id}) }}"
+                                           class="text-decoration-none">
+                                            {{ emprunt.adherent.prenom }}
+                                            {{ emprunt.adherent.nom }}
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        {{ emprunt.dateEmprunt|date('d/m/Y') }}
+                                    </td>
+
+                                    <td>
+                                        {{ emprunt.dateRetourPrevue|date('d/m/Y') }}
+                                    </td>
+
+                                    <td>
+                                        {{ emprunt.dateRetourEffective
+                                            ? emprunt.dateRetourEffective|date('d/m/Y')
+                                            : '—' }}
+                                    </td>
+
+                                    <td>
+                                        {% if emprunt.dateRetourEffective %}
+                                            <span class="badge bg-success">Retourné</span>
+                                        {% elseif emprunt.dateRetourPrevue|date('Y-m-d') < date('now')|date('Y-m-d') %}
+                                            <span class="badge bg-danger">En retard</span>
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark">En cours</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="{{ path('app_emprunt_show', {id: emprunt.id}) }}"
+                                           class="btn btn-sm btn-outline-info"
+                                           title="Consulter l'emprunt">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,181 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des adhérents - Bibliothèque{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h2 mb-1">
+                <i class="bi bi-people me-2"></i>
+                Gestion des adhérents
+            </h1>
+            <p class="text-muted mb-0">
+                Liste et gestion des membres de la bibliothèque.
+            </p>
+        </div>
+
+        <a href="{{ path('app_adherent_new') }}"
+           class="btn btn-library">
+            <i class="bi bi-person-plus me-1"></i>
+            Ajouter un adhérent
+        </a>
+    </div>
+
+    {# Messages flash #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {# Recherche #}
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <form method="get" action="{{ path('app_adherent_index') }}">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-10">
+                        <label for="recherche" class="form-label">
+                            Rechercher un adhérent
+                        </label>
+
+                        <input
+                            type="text"
+                            id="recherche"
+                            name="recherche"
+                            class="form-control"
+                            placeholder="Nom, prénom, email ou numéro d’adhérent"
+                            value="{{ recherche }}"
+                        >
+                    </div>
+
+                    <div class="col-md-2 d-flex gap-2">
+                        <button type="submit" class="btn btn-library">
+                            <i class="bi bi-search me-1"></i>
+                            Rechercher
+                        </button>
+
+                        <a href="{{ path('app_adherent_index') }}"
+                           class="btn btn-outline-secondary"
+                           title="Réinitialiser">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    {# Tableau des adhérents #}
+    <div class="card shadow-sm">
+        <div class="card-header bg-white py-3">
+            <strong>
+                {{ adherents|length }}
+                adhérent(s) trouvé(s)
+            </strong>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Numéro</th>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Email</th>
+                        <th>Date d'inscription</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for adherent in adherents %}
+                        <tr>
+                            <td>
+                                <span class="badge bg-primary">
+                                    {{ adherent.numeroAdherent }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a href="{{ path('app_adherent_show', {id: adherent.id}) }}"
+                                    class="fw-semibold text-decoration-none">
+                                    {{ adherent.nom }}
+                                </a>
+                            </td>
+                            <td>{{ adherent.prenom }}</td>
+                            <td>{{ adherent.email }}</td>
+
+                            <td>
+                                {{ adherent.dateInscription|date('d/m/Y') }}
+                            </td>
+
+                            <td class="text-end">
+                                <a href="{{ path('app_adherent_show', {id: adherent.id}) }}"
+                                   class="btn btn-outline-info btn-sm"
+                                   title="Consulter la fiche">
+                                    <i class="bi bi-eye"></i>
+                                    Consulter
+                                </a>
+
+                                <a href="{{ path('app_adherent_edit', {
+                                    id: adherent.id
+                                }) }}"
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-pencil-square"></i>
+                                    Modifier
+                                </a>
+
+                                <form method="post"
+                                      action="{{ path('app_adherent_delete', {
+                                          id: adherent.id
+                                      }) }}"
+                                      class="d-inline"
+                                      data-confirm="Voulez-vous vraiment supprimer cet adhérent ?">
+
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token('delete' ~ adherent.id) }}">
+
+                                    <button class="btn btn-outline-danger btn-sm">
+                                        <i class="bi bi-trash"></i>
+                                        Supprimer
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <i class="bi bi-person-x display-5 text-muted"></i>
+
+                                <p class="mt-3 mb-0 text-muted">
+                                    Aucun adhérent trouvé.
+                                </p>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+

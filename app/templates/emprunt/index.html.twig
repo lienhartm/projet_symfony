@@ -1,0 +1,142 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emprunts en cours - Bibliothèque{% endblock %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">
+                <i class="bi bi-journal-bookmark me-2"></i>
+                Emprunts en cours
+            </h1>
+            <p class="text-muted mb-0">
+                Gestion des livres actuellement empruntés.
+            </p>
+        </div>
+
+        <a href="{{ path('app_emprunt_new') }}"
+           class="btn btn-library">
+            <i class="bi bi-plus-circle me-1"></i>
+            Nouvel emprunt
+        </a>
+    </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            {% if emprunts is not empty %}
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Livre</th>
+                                <th>Adhérent</th>
+                                <th>Date d'emprunt</th>
+                                <th>Retour prévu</th>
+                                <th>Statut</th>
+				<th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for emprunt in emprunts %}
+                                <tr>
+                                    <td class="fw-semibold">
+                                        <a href="{{ path('app_emprunt_show', {id: emprunt.id}) }}"
+                                            class="text-decoration-none">
+                                                {{ emprunt.livre.titre }}
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        {{ emprunt.adherent.nom }}
+                                        {{ emprunt.adherent.prenom }}
+                                        <br>
+                                        <small class="text-muted">
+                                            {{ emprunt.adherent.numeroAdherent }}
+                                        </small>
+                                    </td>
+
+                                    <td>
+                                        {{ emprunt.dateEmprunt|date('d/m/Y H:i') }}
+                                    </td>
+
+                                    <td>
+                                        {{ emprunt.dateRetourPrevue|date('d/m/Y') }}
+                                    </td>
+
+                                    <td>
+                                        <span class="badge bg-warning text-dark">
+                                            En cours
+                                        </span>
+                                    </td>
+
+                                    <td class="text-center">
+                                        <form method="post"
+                                            action="{{ path('app_emprunt_retour', {id: emprunt.id}) }}"
+                                            data-confirm="Confirmer le retour de ce livre ?">
+
+                                            <input type="hidden"
+                                                name="_token"
+                                                value="{{ csrf_token('retour' ~ emprunt.id) }}">
+
+                                            <button type="submit" class="btn btn-success btn-sm">
+                                                <i class="bi bi-check-circle me-1"></i>
+                                                    Enregistrer le retour
+                                            </button>
+                                        </form>
+                                    </td>
+
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            {% else %}
+
+                <div class="text-center py-5">
+                    <i class="bi bi-journal-x display-3 text-muted"></i>
+
+                    <h4 class="mt-3">Aucun emprunt en cours</h4>
+
+                    <p class="text-muted">
+                        Aucun livre n'est actuellement emprunté.
+                    </p>
+
+                    <a href="{{ path('app_emprunt_new') }}"
+                       class="btn btn-library">
+                        Créer un emprunt
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

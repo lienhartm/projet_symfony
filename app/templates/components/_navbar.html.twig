@@ -1,0 +1,111 @@
+<nav class="navbar navbar-expand-lg navbar-dark navbar-library">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="{{ path('app_home') }}">
+            <i class="bi bi-book-half me-2"></i>
+            Ma Bibliothèque
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent"
+                aria-controls="navbarContent"
+                aria-expanded="false"
+                aria-label="Afficher le menu">
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            {% if app.user %}
+
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_home') }}">
+                            <i class="bi bi-house me-1"></i>
+                            Accueil
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_livre_index') }}">
+                            <i class="bi bi-book me-1"></i>
+                            Catalogue
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_adherent_index') }}">
+                            <i class="bi bi-people me-1"></i>
+                            Adhérents
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_emprunt_index') }}">
+                            <i class="bi bi-journal-bookmark me-1"></i>
+                            Emprunts
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_emprunt_historique') }}">
+                            <i class="bi bi-clock-history me-1"></i>
+                            Historique
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_categorie_index') }}">
+                            <i class="bi bi-tags me-1"></i>
+                            Catégories
+                        </a>
+                    </li>
+
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_user_index') }}">
+                                <i class="bi bi-person-gear me-1"></i>
+                                Utilisateurs
+                            </a>
+                        </li>
+                    {% endif %}
+
+                </ul>
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <span class="text-light small">
+                        <i class="bi bi-person-circle me-1"></i>
+                        {{ app.user.userIdentifier }}
+                    </span>
+
+                    <form method="post" action="{{ path('app_logout') }}" class="d-inline">
+                       <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+
+                       <button type="submit" class="btn btn-outline-light btn-sm">
+                           <i class="bi bi-box-arrow-right me-1"></i>
+                           Déconnexion
+                       </button>
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <div class="ms-auto">
+                    <a href="{{ path('app_login') }}"
+                       class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>
+                        Connexion
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+</nav>

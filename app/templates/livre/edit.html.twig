@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un livre - Bibliothèque{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h1 class="h4 mb-0">
+                        <i class="bi bi-pencil-square me-2"></i>
+                        Modifier un livre
+                    </h1>
+                </div>
+
+                <div class="card-body">
+
+                    {{ form_start(form) }}
+
+                    {{ form_row(form.titre) }}
+                    {{ form_row(form.auteur) }}
+                    {{ form_row(form.isbn) }}
+                    {{ form_row(form.anneePublication) }}
+                    {{ form_row(form.categorie) }}
+
+                    <div class="mt-4">
+                        {{ form_widget(form.submit, {
+                            label: 'Enregistrer les modifications'
+                        }) }}
+
+                        <a href="{{ path('app_livre_index') }}"
+                           class="btn btn-secondary mt-3">
+                            Annuler
+                        </a>
+                    </div>
+
+                    {{ form_end(form) }}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

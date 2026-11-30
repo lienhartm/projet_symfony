@@ -1,0 +1,173 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ adherent.prenom }} {{ adherent.nom }} - Ma Bibliothèque{% endblock %}
+
+{% block body %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">
+                <i class="bi bi-person-vcard me-2"></i>
+                Fiche adhérent
+            </h1>
+            <p class="text-muted mb-0">Informations et historique des emprunts</p>
+        </div>
+
+        <a href="{{ path('app_adherent_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Retour aux adhérents
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                {{ adherent.prenom }} {{ adherent.nom }}
+            </h4>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <strong>Numéro adhérent :</strong>
+                    <p>{{ adherent.numeroAdherent }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Email :</strong>
+                    <p>{{ adherent.email }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Nom :</strong>
+                    <p>{{ adherent.nom }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Prénom :</strong>
+                    <p>{{ adherent.prenom }}</p>
+                </div>
+
+                <div class="col-md-6">
+                    <strong>Date d'inscription :</strong>
+                    <p>{{ adherent.dateInscription|date('d/m/Y') }}</p>
+                </div>
+
+            </div>
+
+            <a href="{{ path('app_adherent_edit', {id: adherent.id}) }}"
+               class="btn btn-primary">
+                <i class="bi bi-pencil me-1"></i>
+                Modifier l'adhérent
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-warning h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Emprunts en cours</h6>
+                    <h2 class="fw-bold text-warning">
+                        {{ nombreEmpruntsEnCours }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger h-100">
+                <div class="card-body">
+                    <h6 class="text-muted">Emprunts en retard</h6>
+                    <h2 class="fw-bold text-danger">
+                        {{ nombreEmpruntsEnRetard }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4 class="mb-0">
+                <i class="bi bi-clock-history me-2"></i>
+                Historique des emprunts
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            {% if historiqueEmprunts is empty %}
+
+                <div class="alert alert-info mb-0">
+                    Cet adhérent n'a encore effectué aucun emprunt.
+                </div>
+
+            {% else %}
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Livre</th>
+                                <th>Date d'emprunt</th>
+                                <th>Retour prévu</th>
+                                <th>Retour effectif</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for emprunt in historiqueEmprunts %}
+                                <tr>
+                                    <td>
+                                        <a href="{{ path('app_livre_show', {id: emprunt.livre.id}) }}"
+                                           class="text-decoration-none fw-semibold">
+                                            {{ emprunt.livre.titre }}
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        {{ emprunt.dateEmprunt|date('d/m/Y') }}
+                                    </td>
+
+                                    <td>
+                                        {{ emprunt.dateRetourPrevue|date('d/m/Y') }}
+                                    </td>
+
+                                    <td>
+                                        {{ emprunt.dateRetourEffective
+                                            ? emprunt.dateRetourEffective|date('d/m/Y')
+                                            : '—' }}
+                                    </td>
+
+                                    <td>
+                                        {% if emprunt.dateRetourEffective %}
+                                            <span class="badge bg-success">Retourné</span>
+                                        {% elseif emprunt.dateRetourPrevue < date() %}
+                                            <span class="badge bg-danger">En retard</span>
+                                        {% else %}
+                                            <span class="badge bg-warning text-dark">En cours</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

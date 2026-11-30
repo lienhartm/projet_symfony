@@ -1,0 +1,237 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue des livres - Ma Bibliothèque{% endblock %}
+
+{% block body %}
+
+{# Recherche et filtrage #}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+
+        <form method="get" action="{{ path('app_livre_index') }}">
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-6">
+                    <label for="recherche" class="form-label">
+                        Rechercher un livre
+                    </label>
+
+                    <input
+                        type="text"
+                        id="recherche"
+                        name="recherche"
+                        class="form-control"
+                        placeholder="Titre ou nom de l'auteur"
+                        value="{{ recherche }}"
+                    >
+                </div>
+
+                <div class="col-md-4">
+                    <label for="categorie" class="form-label">
+                        Catégorie
+                    </label>
+
+                    <select
+                        id="categorie"
+                        name="categorie"
+                        class="form-select"
+                    >
+                        <option value="">Toutes les catégories</option>
+
+                        {% for categorie in categories %}
+                            <option
+                                value="{{ categorie.id }}"
+                                {% if categorieSelectionnee == categorie.id %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ categorie.nom }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-library">
+                        <i class="bi bi-search me-1"></i>
+                        Rechercher
+                    </button>
+
+                    <a href="{{ path('app_livre_index') }}"
+                       class="btn btn-outline-secondary"
+                       title="Réinitialiser">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </a>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1 class="h2 text-primary">
+                <i class="bi bi-book-half me-2"></i>
+                Catalogue des livres
+            </h1>
+
+            <p class="text-muted mb-0">
+                Liste des ouvrages enregistrés dans la bibliothèque.
+            </p>
+        </div>
+
+        <a href="{{ path('app_livre_new') }}" class="btn btn-library">
+            <i class="bi bi-plus-circle me-2"></i>
+            Ajouter un livre
+        </a>
+
+    </div>
+
+    {# Messages flash #}
+    {% for message in app.flashes('success') %}
+        <div class="alert alert-success alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    {% for message in app.flashes('danger') %}
+        <div class="alert alert-danger alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+
+    <div class="card">
+
+        <div class="card-body">
+
+            {% if livres is empty %}
+
+                <div class="text-center py-5">
+
+                    <i class="bi bi-book text-muted"
+                       class="empty-state-icon"></i>
+
+                    <h3 class="h5 mt-3">Aucun livre enregistré</h3>
+
+                    <p class="text-muted">
+                        Commencez par ajouter votre premier livre.
+                    </p>
+
+                    <a href="{{ path('app_livre_new') }}"
+                       class="btn btn-library">
+                        Ajouter un livre
+                    </a>
+
+                </div>
+
+            {% else %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Titre</th>
+                                <th>Auteur</th>
+                                <th>ISBN</th>
+                                <th>Année</th>
+                                <th>Catégorie</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for livre in livres %}
+
+                                <tr>
+                                    <td class="fw-semibold">
+                                        <a href="{{ path('app_livre_show', {id: livre.id}) }}"
+                                           class="fw-semibold text-decoration-none">
+                                            {{ livre.titre }}
+                                        </a>
+                                    </td>
+
+                                    <td>
+                                        {{ livre.auteur }}
+                                    </td>
+
+                                    <td>
+                                        {{ livre.isbn }}
+                                    </td>
+
+                                    <td>
+                                        {{ livre.anneePublication ?? 'Non renseignée' }}
+                                    </td>
+
+                                    <td>
+                                        <span class="badge text-bg-primary">
+                                            {{ livre.categorie.nom }}
+                                        </span>
+                                    </td>
+                                    
+                                    <td class="text-end">
+                                        <div class="btn-group" role="group">
+
+                                            <a href="{{ path('app_livre_show', {id: livre.id}) }}"
+                                               class="btn btn-sm btn-outline-info"
+                                               title="Consulter">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+
+                                            <a href="{{ path('app_livre_edit', {id: livre.id}) }}"
+                                               class="btn btn-sm btn-outline-primary"
+                                               title="Modifier">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+
+                                            <form method="post"
+                                                  action="{{ path('app_livre_delete', {id: livre.id}) }}"
+                                                  data-confirm="Confirmer la suppression de ce livre ?">
+
+                                                <input type="hidden"
+                                                       name="_token"
+                                                       value="{{ csrf_token('delete' ~ livre.id) }}">
+
+                                                <button class="btn btn-sm btn-outline-danger"
+                                                        title="Supprimer">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="text-muted mt-3">
+                    Nombre de livres :
+                    <strong>{{ livres|length }}</strong>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

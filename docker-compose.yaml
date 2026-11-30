@@ -1,0 +1,96 @@
+services:
+
+  web-prod:
+    build:
+      context: ./docker/php
+      dockerfile: Dockerfile
+    container_name: symfony_web_prod
+    restart: unless-stopped
+    ports:
+      - "3002:80"
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: "0"
+    volumes:
+      - ./app:/var/www/html
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - symfony_network
+
+  web:
+    build:
+      context: ./docker/php
+      dockerfile: Dockerfile
+
+    container_name: symfony_web
+
+    restart: unless-stopped
+
+    ports:
+      - "3000:80"
+
+    volumes:
+      - ./app:/var/www/html
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    networks:
+      - symfony_network
+
+  database:
+    image: mariadb:11.8
+
+    container_name: symfony_database
+
+    restart: unless-stopped
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+
+    volumes:
+      - database_data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - symfony_network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+
+    container_name: symfony_phpmyadmin
+
+    restart: unless-stopped
+
+    environment:
+      PMA_HOST: database
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 64M
+
+    ports:
+      - "3001:80"
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    networks:
+      - symfony_network
+
+volumes:
+  database_data:
+
+networks:
+  symfony_network:
+    driver: bridge

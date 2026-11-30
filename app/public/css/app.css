@@ -1,0 +1,123 @@
+/* =====================================================
+   VARIABLES GLOBALES
+===================================================== */
+
+:root {
+    --library-primary: #141e6e;
+    --library-secondary: #25358f;
+    --library-light: #f4f6fb;
+    --library-border: #dee2e6;
+    --library-text: #343a40;
+}
+
+/* =====================================================
+   STRUCTURE GÉNÉRALE
+===================================================== */
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--library-light);
+    color: var(--library-text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+    flex: 1;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+.navbar-library {
+    background-color: var(--library-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-library .navbar-brand {
+    font-size: 1.3rem;
+}
+
+.navbar-library .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    transition: color 0.2s ease;
+}
+
+.navbar-library .nav-link:hover {
+    color: #ffffff;
+}
+
+/* =====================================================
+   BOUTONS
+===================================================== */
+
+.btn-library {
+    background-color: var(--library-primary);
+    border-color: var(--library-primary);
+    color: #ffffff;
+}
+
+.btn-library:hover {
+    background-color: var(--library-secondary);
+    border-color: var(--library-secondary);
+    color: #ffffff;
+}
+
+/* =====================================================
+   CARTES
+===================================================== */
+
+.card {
+    border: 1px solid var(--library-border);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.card-header {
+    background-color: #ffffff;
+    font-weight: 600;
+}
+
+/* =====================================================
+   PIED DE PAGE
+===================================================== */
+
+.footer-library {
+    background-color: #ffffff;
+    border-top: 1px solid var(--library-border);
+}
+
+.footer-library h5 {
+    color: var(--library-primary);
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 768px) {
+    main {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .navbar-library .navbar-brand {
+        font-size: 1.1rem;
+    }
+}
+
+/* =====================================================
+   ÉTAT VIDE — LISTE DES LIVRES
+===================================================== */
+
+.empty-state-icon {
+    font-size: 4rem;
+}

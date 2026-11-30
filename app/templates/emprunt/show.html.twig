@@ -1,0 +1,191 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail de l'emprunt - Ma Bibliothèque{% endblock %}
+
+{% block body %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">
+                <i class="bi bi-journal-bookmark me-2"></i>
+                Détail de l'emprunt
+            </h1>
+            <p class="text-muted mb-0">
+                Consultation des informations de l'emprunt.
+            </p>
+        </div>
+
+        <a href="{{ path('app_emprunt_index') }}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Retour aux emprunts
+        </a>
+    </div>
+
+    {# Informations générales #}
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                Emprunt n° {{ emprunt.id }}
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+                    <h5 class="text-muted">
+                        <i class="bi bi-book me-2"></i>
+                        Livre
+                    </h5>
+
+                    <p class="fs-5 fw-semibold">
+                        <a href="{{ path('app_livre_show', {
+                            id: emprunt.livre.id
+                        }) }}" class="text-decoration-none">
+                            {{ emprunt.livre.titre }}
+                        </a>
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Auteur :</strong>
+                        {{ emprunt.livre.auteur }}
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>ISBN :</strong>
+                        {{ emprunt.livre.isbn }}
+                    </p>
+
+                    <p>
+                        <strong>Catégorie :</strong>
+                        {{ emprunt.livre.categorie.nom }}
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <h5 class="text-muted">
+                        <i class="bi bi-person me-2"></i>
+                        Adhérent
+                    </h5>
+
+                    <p class="fs-5 fw-semibold">
+                        <a href="{{ path('app_adherent_show', {
+                            id: emprunt.adherent.id
+                        }) }}" class="text-decoration-none">
+                            {{ emprunt.adherent.prenom }}
+                            {{ emprunt.adherent.nom }}
+                        </a>
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Numéro :</strong>
+                        {{ emprunt.adherent.numeroAdherent }}
+                    </p>
+
+                    <p>
+                        <strong>Email :</strong>
+                        {{ emprunt.adherent.email }}
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    {# Dates de l'emprunt #}
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h4 class="mb-0">
+                <i class="bi bi-calendar-event me-2"></i>
+                Dates de l'emprunt
+            </h4>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <strong>Date d'emprunt</strong>
+                    <p>
+                        {{ emprunt.dateEmprunt|date('d/m/Y H:i') }}
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Retour prévu</strong>
+                    <p>
+                        {{ emprunt.dateRetourPrevue|date('d/m/Y') }}
+                    </p>
+                </div>
+
+                <div class="col-md-4">
+                    <strong>Retour effectif</strong>
+                    <p>
+                        {% if emprunt.dateRetourEffective %}
+                            {{ emprunt.dateRetourEffective|date('d/m/Y') }}
+                        {% else %}
+                            Non retourné
+                        {% endif %}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {# Statut #}
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h5 class="mb-3">Statut de l'emprunt</h5>
+
+            {% if emprunt.dateRetourEffective %}
+                <span class="badge bg-success fs-6">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Retourné
+                </span>
+
+            {% elseif emprunt.dateRetourPrevue < date() %}
+                <span class="badge bg-danger fs-6">
+                    <i class="bi bi-exclamation-triangle me-1"></i>
+                    En retard
+                </span>
+
+            {% else %}
+                <span class="badge bg-warning text-dark fs-6">
+                    <i class="bi bi-clock-history me-1"></i>
+                    En cours
+                </span>
+            {% endif %}
+
+            {% if emprunt.dateRetourEffective is null %}
+                <div class="mt-4">
+                    <form method="post"
+                          action="{{ path('app_emprunt_retour', {
+                              id: emprunt.id
+                          }) }}"
+                          data-confirm="Confirmer le retour de ce livre ?">
+
+                        <input type="hidden"
+                               name="_token"
+                               value="{{ csrf_token('retour' ~ emprunt.id) }}">
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle me-1"></i>
+                            Enregistrer le retour
+                        </button>
+                    </form>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

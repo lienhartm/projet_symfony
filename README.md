@@ -6,6 +6,10 @@ Ce document décrit l'installation, le démarrage, l'utilisation courante, les e
 
 > **Périmètre actuel :** l'application est configurée et validée pour une utilisation locale. Le service `web-prod` est un environnement de production local de validation ; aucun déploiement sur un serveur Internet distant n'est inclus.
 
+**Documentations annexes:**
+: [Documentation technique](./MEMOIRETECHNIQUE.md)
+: [Diagrammes du projet](./DIAGRAMME.md)
+
 ---
 
 ## 1. Fonctionnalités

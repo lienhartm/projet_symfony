@@ -329,6 +329,7 @@ Cette opération supprime les conteneurs et les réseaux gérés par le script, 
 ./docker_remove.sh --volumes
 ```
 Cette opération demande confirmation et supprime également les volumes Docker.
+
 **ATTENTION : la suppression du volume MariaDB entraîne la perte des bases de données stockées dans ce volume.** Vérifier l'existence et la lisibilité d'une sauvegarde avant de confirmer.
 Ne pas supprimer manuellement un volume Docker si l'objectif est simplement d'arrêter ou de reconstruire l'application.
 

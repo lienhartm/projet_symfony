@@ -109,7 +109,9 @@ Après l'installation, vérifier la configuration Compose :
 ```bash
 docker compose config --quiet
 ```
+
 Si cette commande ne renvoie aucune erreur, la configuration Compose est syntaxiquement valide.
+
 ---
 ## 6. Démarrer et arrêter l'application
 ### Démarrer ou reconstruire les services
@@ -176,6 +178,7 @@ Le compte administrateur permanent créé et testé pour l'environnement `symfon
 
 Le mot de passe n'est volontairement pas inscrit dans ce fichier. Il doit être conservé dans un gestionnaire de mots de passe.
 Les comptes et mots de passe de développement peuvent être différents de ceux de la production locale. Ne pas supposer qu'un compte créé dans une base est automatiquement présent dans les autres.
+
 ---
 ## 8. phpMyAdmin et MariaDB
 Ouvrir phpMyAdmin :
@@ -241,6 +244,7 @@ Valider le schéma :
 docker compose exec web-prod php bin/console doctrine:schema:validate --env=prod
 ```
 Ne lancer une migration qu'après avoir vérifié son contenu et réalisé une sauvegarde adaptée.
+
 ---
 ## 10. Tests automatisés
 La suite de tests utilise la base dédiée `symfony_test`.
@@ -261,6 +265,7 @@ Résultat de référence lors de la clôture du projet, le 29 novembre 2026 :
 OK (102 tests, 652 assertions)
 ```
 Ce résultat est le bilan de la campagne de validation réalisée à cette date. Après toute modification du code, relancer les tests pour vérifier qu'il reste valable.
+
 ---
 ## 11. Sauvegardes
 ### Sauvegarde automatisée chiffrée
@@ -305,6 +310,7 @@ La sauvegarde SQL et l'archive applicative sont chiffrées. Pour les restaurer :
 ### Limite actuelle de l'archive applicative
 Le script exclut `app/vendor`, `app/var`, `app/.git` et les répertoires de sauvegarde.
 `vendor` peut être reconstruit avec Composer. En revanche, si des documents métier sont stockés ultérieurement dans `app/var/share`, ce répertoire devra être ajouté à une sauvegarde dédiée.
+
 ---
 ## 12. Arrêt et suppression des conteneurs
 ### Arrêt simple
@@ -324,6 +330,7 @@ Cette opération supprime les conteneurs et les réseaux gérés par le script, 
 Cette opération demande confirmation et supprime également les volumes Docker.
 **ATTENTION : la suppression du volume MariaDB entraîne la perte des bases de données stockées dans ce volume.** Vérifier l'existence et la lisibilité d'une sauvegarde avant de confirmer.
 Ne pas supprimer manuellement un volume Docker si l'objectif est simplement d'arrêter ou de reconstruire l'application.
+
 ---
 ## 13. Sécurité et bonnes pratiques
 - Ne jamais publier les fichiers `.env`, `.env.*.local` ou les sauvegardes en clair.
@@ -373,6 +380,7 @@ docker compose exec web-prod php bin/console dbal:run-sql \
 --env=prod
 ```
 La base attendue est `symfony_prod`.
+
 ---
 ## 15. État du projet
 État au **29 novembre 2026** :
@@ -411,6 +419,7 @@ La base attendue est `symfony_prod`.
 | Base de tests | `symfony_test` |
 | Dossier de sauvegarde local | `sauvegardes/` |
 | Script de sauvegarde | `sauvegarde_chiffree_symfony.sh` |
+
 ---
 <div align="center">
   <sub>© 2026–2027 — Michael Lienhart | <a href="https://lienhartm.github.io/lm/">WebSite LM</a></sub>

@@ -125,7 +125,7 @@ Il détaille l'organisation de ton environnement Docker Compose, les ports expos
 
 **Remarque :** ce diagramme représente l'architecture connue du projet. Les communications exactes et les ports publiés restent à confronter au contenu de docker-compose.yaml si celui-ci évolue.
 
-```
+```mermaid
 flowchart TB
     CLIENT["👤 Navigateur web / Utilisateur"]
 
@@ -233,7 +233,7 @@ Il représente l'organisation fonctionnelle de ton application de gestion de bib
 
 **Précision architecturale :** `EmpruntService` centralise les opérations transactionnelles sur les emprunts. Les autres contrôleurs utilisent directement les repositories et les mécanismes Doctrine pour leurs opérations CRUD. Le diagramme distingue donc volontairement la couche métier de la couche de persistance.
 
-```
+```mermaid
 flowchart TB
 
     USER["👤 Utilisateur"]
@@ -369,7 +369,7 @@ Il montre la séparation des trois environnements, leurs configurations Symfony,
 
 **Périmètre :** cette architecture décrit trois environnements locaux. La production locale ne constitue pas un déploiement sur un serveur externe accessible sur Internet.
 
-```
+```mermaid
 flowchart TB
 
     SOURCE["Code source partagé<br/>./app"]
@@ -470,7 +470,7 @@ flowchart TB
 
 #### Règles d'isolation
 
-```
+```mermaid
 flowchart LR
     DEV[("symfony")]
     PROD[("symfony_prod")]
@@ -495,7 +495,7 @@ Il détaille les communications entre le poste Ubuntu, les services Docker Compo
 
 **Attention :** ce diagramme décrit les flux attendus. Il ne constitue pas un relevé de configuration réseau effective. Pour documenter précisément les interfaces d'écoute, les publications de ports et les réseaux Docker, il faudra confronter le schéma à la sortie de `docker compose config`.
 
-```
+```mermaid
 flowchart TB
 
     CLIENT["👤 Poste utilisateur<br/>Ubuntu — Navigateur web"]
@@ -589,9 +589,7 @@ Les correspondances HTTP indiquées correspondent à l'architecture décrite pr�
 Les services communiquent entre eux en utilisant le DNS interne Docker Compose.
 
 Par exemple, la connexion à MariaDB depuis Symfony utilise :
-```
-DATABASE_URL="mysql://UTILISATEUR:MOT_DE_PASSE@database:3306/symfony"
-```
+`DATABASE_URL="mysql://UTILISATEUR:MOT_DE_PASSE@database:3306/symfony"`
 
 Les points importants :
 - `database` est le nom DNS du service Docker.
@@ -600,7 +598,7 @@ Les points importants :
 - Les communications entre conteneurs ne nécessitent pas de passer par les ports publiés sur l'hôte.
 
 #### 4. Séparation des flux
-```
+```mermaid
 flowchart LR
 
     subgraph EXTERNE["Réseau hôte"]
@@ -636,11 +634,11 @@ flowchart LR
 
 | N° | Diagramme | Contenu |
 |---|---|---|
-| 6 | MCD | Entités métier et associations |
-| 7 | Diagramme de classes UML | Attributs et relations des entités |
-| 8 | Diagramme des emprunts | Relations Livre, Adhérent et Emprunt |
-| 9 | Gestion des catégories | Association entre Catégorie et Livre |
-| 10 | Gestion des utilisateurs | Utilisateurs, rôles et droits d'accès |
+| 6 | [MCD](#6-diagramme-mcd---entités-métier-et-associations) | Entités métier et associations |
+| 7 | [Diagramme de classes UML](#7-diagramme-de-classes-uml---attributs-et-relations-des-entités) | Attributs et relations des entités |
+| 8 | [Diagramme des emprunts](#8-diagramme-des-emprunts---relations-livre-adhérent-et-emprunt) | Relations Livre, Adhérent et Emprunt |
+| 9 | [Gestion des catégories](#9-diagramme-gestion-des-catégories---association-entre-catégorie-et-livre) | Association entre Catégorie et Livre |
+| 10 | [Gestion des utilisateurs](#10-diagramme-gestion-des-utilisateurs---utilisateurs-rôles-et-droits-daccès) | Utilisateurs, rôles et droits d'accès |
 
 ---
 
@@ -648,7 +646,7 @@ flowchart LR
 
 Ce diagramme représente le modèle conceptuel de données de l'application de gestion de bibliothèque. Il présente les cinq entités métier et leurs associations, sans entrer dans les détails techniques des tables SQL.
 
-```
+```mermaid
 erDiagram
     CATEGORIE ||--o{ LIVRE : "classe"
     LIVRE ||--o{ EMPRUNT : "concerne"

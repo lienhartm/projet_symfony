@@ -12,6 +12,14 @@
 
 ---
 
+```mermaid
+flowchart TD
+    A[Début] --> B[Test]
+    B --> C[Fin]
+```
+
+---
+
 ### 1. Diagramme Architecture globale - Vue d'ensemble de l'application
 
 Il représente les principaux composants du projet, leurs interactions et les trois bases de données utilisées selon l'environnement.

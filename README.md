@@ -170,6 +170,7 @@ Le compte administrateur permanent créé et testé pour l'environnement `symfon
 | Adresse électronique | `admin@bibliotheque.local` |
 | Mot de passe | Celui défini lors de la création du compte |
 | Rôle | `ROLE_ADMIN` |
+
 Le mot de passe n'est volontairement pas inscrit dans ce fichier. Il doit être conservé dans un gestionnaire de mots de passe.
 Les comptes et mots de passe de développement peuvent être différents de ceux de la production locale. Ne pas supposer qu'un compte créé dans une base est automatiquement présent dans les autres.
 ---

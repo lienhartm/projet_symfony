@@ -406,6 +406,7 @@ La base attendue est `symfony_prod`.
 - réexaminer la CSP selon les fonctionnalités futures ;
 - planifier la mise à niveau de Symfony ;
 - intégrer les documents métier à la stratégie de sauvegarde s'ils sont stockés dans `app/var`.
+  
 **Statut : clôturé pour le périmètre local validé.**
 ---
 ## 16. Informations de référence

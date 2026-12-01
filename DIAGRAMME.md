@@ -4,7 +4,7 @@
 
 | N° | Diagramme | Contenu |
 |---|---|---|
-| 1 | [Architecture globale](#1.-diagramme-architecture-globale-vue-densemble-de-lapplication) | Vue d'ensemble de l'application |
+| 1 | [Architecture globale](#1-diagramme-architecture-globale---vue-densemble-de-lapplication) | Vue d'ensemble de l'application |
 | 2 | Architecture Docker | Conteneurs, services et communications |
 | 3 | Architecture applicative Symfony | Controllers, Services, Entities, Repositories, Forms, Templates |
 | 4 | Architecture des environnements | Développement, production locale et tests |
@@ -18,7 +18,6 @@ Il représente les principaux composants du projet, leurs interactions et les tr
 
 Ce diagramme constitue la vue générale du système. Les diagrammes suivants pourront détailler séparément l'architecture interne Symfony, le modèle de données, les processus métier, la sécurité et l'infrastructure.
 
-```
 flowchart TB
     %% Utilisateur
     U["👤 Utilisateur"]
@@ -102,7 +101,6 @@ flowchart TB
     class DEV_SYMFONY,PROD_SYMFONY app
     class MARIA,DB_DEV,DB_PROD,DB_TEST database
     class SOURCE,TESTS,VOLUME infra
-```
 
 #### Lecture du diagramme
 

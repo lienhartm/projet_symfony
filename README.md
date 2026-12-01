@@ -79,6 +79,7 @@ Les répertoires `app/vendor` et `app/var` sont générés ou utilisés à l'ex�
 | `web-prod` | Application Symfony en production locale | http://localhost:3002 |
 | `phpmyadmin` | Administration MariaDB | http://localhost:3001 |
 | `database` | Serveur MariaDB, réseau Docker interne | `database:3306` |
+
 Le volume Docker `database_data` conserve les données MariaDB lorsque les conteneurs sont arrêtés ou supprimés sans l'option `--volumes`.
 ### Environnements
 - **Développement** : service `web`, environnement Symfony `dev`.

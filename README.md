@@ -68,7 +68,9 @@ Projet_Symfony/
 ├── .env                         # Variables Docker/MariaDB
 └── README.md
 ```
+
 Les répertoires `app/vendor` et `app/var` sont générés ou utilisés à l'exécution. Ils ne sont pas inclus dans l'archive applicative de sauvegarde actuelle.
+
 ---
 ## 4. Services Docker et adresses
 | Service Compose | Rôle | Adresse |

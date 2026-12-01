@@ -1773,7 +1773,7 @@ classDiagram
 
 Un emprunt est considéré comme actif lorsque :
 
-`date_retour_effective IS NULL`
+```date_retour_effective IS NULL```
 
 La recherche doit donc identifier un emprunt associé au livre sélectionné dont la date de retour effective n'est pas renseignée.
 
@@ -2832,7 +2832,7 @@ flowchart TB
 
 La politique CSP actuellement configurée dans ton projet est :
 
-`
+```bash
 default-src 'self';
 script-src 'self' https://cdn.jsdelivr.net;
 script-src-attr 'none';
@@ -2844,7 +2844,7 @@ connect-src 'none';
 base-uri 'self';
 form-action 'self';
 frame-ancestors 'self';
-`
+```
 
 Diagramme de synthèse :
 
@@ -3861,6 +3861,7 @@ Les tests unitaires vérifient le comportement individuel des composants sans d�
 - 121 assertions.
 
 ##### 4.2 Tests d'intégration
+
 Les tests d'intégration vérifient la communication entre plusieurs composants, notamment Doctrine et MariaDB.
 
 | Élément testé | Objectif |
@@ -3873,6 +3874,7 @@ Les tests d'intégration vérifient la communication entre plusieurs composants,
 | Migrations Doctrine | Vérifier la structure de la base. |
 
 ##### 4.3 Tests fonctionnels
+
 Les tests fonctionnels vérifient les comportements de l'application à travers les requêtes HTTP et les composants Symfony.
 
 | Fonctionnalité | Objectif |
@@ -4142,33 +4144,23 @@ stateDiagram-v2
 
 #### 6. Commandes de construction et de vérification
 
-Depuis la racine du projet :
+Depuis la racine du projet : `cd /var/www/html/Studi/Projet_Symfony`
 
-`cd /var/www/html/Studi/Projet_Symfony`
+**Vérifier la configuration Docker Compose :** `docker compose config --quiet`
 
-**Vérifier la configuration Docker Compose :**
-`docker compose config --quiet`
+**Construire et démarrer la production locale :** `docker compose up -d --build web-prod`
 
-**Construire et démarrer la production locale :**
-`docker compose up -d --build web-prod`
+**Vérifier Apache :** `docker compose exec web-prod apache2ctl -t`
 
-**Vérifier Apache :**
-`docker compose exec web-prod apache2ctl -t`
+**Vérifier l'environnement Symfony :** `docker compose exec web-prod php bin/console about --env=prod`
 
-**Vérifier l'environnement Symfony :**
-`docker compose exec web-prod php bin/console about --env=prod`
+**Vérifier les migrations :** `docker compose exec web-prod php bin/console doctrine:migrations:status --env=prod`
 
-**Vérifier les migrations :**
-`docker compose exec web-prod php bin/console doctrine:migrations:status --env=prod`
+**Vérifier le schéma Doctrine :** `docker compose exec web-prod php bin/console doctrine:schema:validate --env=prod`
 
-**Vérifier le schéma Doctrine :**
-`docker compose exec web-prod php bin/console doctrine:schema:validate --env=prod`
+**Consulter les journaux :** `docker compose logs --tail=100 web-prod`
 
-**Consulter les journaux :**
-`docker compose logs --tail=100 web-prod`
-
-**Accéder à l'application :**
-`http://localhost:3002`
+**Accéder à l'application :** `http://localhost:3002`
 
 #### 7. Critères de validation du déploiement
 
@@ -5022,6 +5014,7 @@ Relations :
 #### 8. Synthèse du traitement
 
 Le parcours d'un emprunt repose sur les responsabilités suivantes :
+
 1. **Utilisateur :** sélectionne le livre, l'adhérent et la date de retour.
 2. **EmpruntController :** reçoit la requête et contrôle le formulaire.
 3. **EmpruntService :** exécute les règles métier dans une transaction.

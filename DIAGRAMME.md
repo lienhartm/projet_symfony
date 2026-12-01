@@ -18,6 +18,7 @@ Il représente les principaux composants du projet, leurs interactions et les tr
 Ce diagramme constitue la vue générale du système. Les diagrammes suivants pourront détailler séparément l'architecture interne Symfony, le modèle de données, les processus métier, la sécurité et l'infrastructure.
 
 ```mermaid
+
 flowchart TB
     %% Utilisateur
     U["👤 Utilisateur"]
@@ -101,6 +102,7 @@ flowchart TB
     class DEV_SYMFONY,PROD_SYMFONY app
     class MARIA,DB_DEV,DB_PROD,DB_TEST database
     class SOURCE,TESTS,VOLUME infra
+
 ```
 
 #### Lecture du diagramme

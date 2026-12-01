@@ -835,3 +835,8 @@ En conséquence, le projet peut être considéré comme clôturé pour son péri
 **Date : 29 novembre 2026**
 
 Un éventuel déploiement sur un serveur externe, la mise en place du HTTPS et les futures évolutions fonctionnelles constitueront des travaux complémentaires distincts.
+
+---
+<div align="center">
+  <sub>© 2026–2027 — Michael Lienhart | <a href="https://lienhartm.github.io/lm/">WebSite LM</a></sub>
+</div>

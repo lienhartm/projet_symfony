@@ -199,6 +199,7 @@ Pour un accès administrateur MariaDB :
 | Port | `3306` |
 | Utilisateur | `root` |
 | Mot de passe | Valeur de `MARIADB_ROOT_PASSWORD` dans le fichier `.env` racine |
+
 Les mots de passe doivent être lus dans le fichier `.env` local. **Ne pas recopier de vrais secrets dans ce README, dans un dépôt public ou dans un ticket.**
 ### Se connecter à MariaDB depuis le conteneur
 Afficher les bases :

@@ -754,7 +754,9 @@ La chronologie technique reconstituée est la suivante.
 | 29 novembre 2026 | Archivage des fichiers applicatifs |
 | 29 novembre 2026 | Chiffrement GPG et copie USB |
 | 29 novembre 2026 | Création et exécution du script automatisé de sauvegarde |
-| 30 novembre 2026 | Création de la documentation (readme, technique et diagramme |
+| 30 novembre 2026 | Création de la documentation README.md |
+| 30 novembre 2026 | Création de la documentation MEMOIRETECHNIQUE.md |
+| 30 novembre 2026 | Création de la documentation DIAGRAMME.md |
 
 Cette chronologie synthétise les grandes phases identifiables. Elle ne prétend pas restituer le contenu exact de chaque conversation intermédiaire.
 

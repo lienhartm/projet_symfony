@@ -1,7 +1,5 @@
 # Diagramme du projet_symfony
-
 ## 1. Architecture générale
-
 | N° | Diagramme | Contenu |
 |---|---|---|
 | 1 | [Architecture globale](#1-diagramme-architecture-globale---vue-densemble-de-lapplication) | Vue d'ensemble de l'application |
@@ -9,15 +7,10 @@
 | 3 | [Architecture applicative Symfony](#3-diagramme-architecture-applicative-symfony---controllers-services-entities-repositories-forms-templates) | Controllers, Services, Entities, Repositories, Forms, Templates |
 | 4 | [Architecture des environnements](#4-diagramme-architecture-des-environnements---développement-production-locale-et-tests) | Développement, production locale et tests |
 | 5 | [Architecture réseau](#5-architecture-réseau---ports-connexions-et-flux-entre-conteneurs) | Ports, connexions et flux entre conteneurs |
-
 ---
-
 ### 1. Diagramme Architecture globale - Vue d'ensemble de l'application
-
 Il représente les principaux composants du projet, leurs interactions et les trois bases de données utilisées selon l'environnement.
-
 Ce diagramme constitue la vue générale du système. Les diagrammes suivants pourront détailler séparément l'architecture interne Symfony, le modèle de données, les processus métier, la sécurité et l'infrastructure.
-
 ```mermaid
 flowchart TB
     %% Utilisateur
@@ -358,9 +351,13 @@ Les contrôleurs construisent les formulaires Symfony, traitent les soumissions 
 `EmpruntController` délègue la création et le retour des livres à `EmpruntService`, afin de centraliser les règles métier et la gestion transactionnelle.
 3. **Services et Repositories**
 `EmpruntService` utilise les repositories pour récupérer les livres et emprunts concernés, notamment pour vérifier la disponibilité d'un livre.
+
 4. **Repositories et Entities**
+
 Les repositories manipulent les entités Doctrine et exécutent les requêtes nécessaires aux opérations de l'application.
+
 5. **Controllers et Templates**
+
 Les contrôleurs transmettent les données aux templates Twig, qui produisent les pages HTML retournées au navigateur.
 
 ### 4. Diagramme Architecture des environnements - Développement, production locale et tests
@@ -451,18 +448,23 @@ flowchart TB
 #### Séparation des environnements
 
 1. Développement
+
 - Permet de développer et modifier l'application.
 - Utilise le conteneur `web`.
 - Utilise la base `symfony`.
 - Permet le diagnostic et le débogage.
+
 2. Production locale
+
 - Reproduit le fonctionnement d'une application en mode production.
 - Utilise le conteneur `web-prod`.
 - Utilise la base indépendante `symfony_prod`.
 - Désactive le mode debug.
 - Utilise un `APP_SECRET` dédié.
 - Utilise le cache de production.
+
 3. Tests
+
 - Utilise PHPUnit 12.5.
 - Travaille sur la base indépendante `symfony_test`.
 - Vérifie les entités, services, contrôleurs et interactions avec la base de données.
@@ -586,18 +588,22 @@ Les correspondances HTTP indiquées correspondent à l'architecture décrite pr�
 | `phpMyAdmin` | `database` | 3306 | Gestion des bases MariaDB |
 
 #### 3. Fonctionnement du réseau Docker
+
 Les services communiquent entre eux en utilisant le DNS interne Docker Compose.
 
 Par exemple, la connexion à MariaDB depuis Symfony utilise :
+
 `DATABASE_URL="mysql://UTILISATEUR:MOT_DE_PASSE@database:3306/symfony"`
 
 Les points importants :
+
 - `database` est le nom DNS du service Docker.
 - `3306` est le port TCP interne de MariaDB.
 - `localhost` ne doit pas être utilisé comme adresse de MariaDB depuis un conteneur Symfony.
 - Les communications entre conteneurs ne nécessitent pas de passer par les ports publiés sur l'hôte.
 
 #### 4. Séparation des flux
+
 ```mermaid
 flowchart LR
 
@@ -622,6 +628,7 @@ flowchart LR
 ```
 
 #### 5. Points de sécurité réseau
+
 - MariaDB doit rester accessible aux seuls services qui en ont besoin.
 - Il est préférable de ne pas publier le port `3306` sur toutes les interfaces de l'hôte.
 - Les accès aux interfaces web doivent être limités selon les besoins du poste et du réseau local.
@@ -702,6 +709,7 @@ erDiagram
 7. `dateRetourEffective` est facultative : elle reste vide tant que le livre n'est pas retourné.
 
 #### Remarque sur l'entité User
+
 L'entité `User` n'est pas intégrée à ce MCD métier : elle gère les comptes d'accès à l'application et ne possède pas d'association directe avec les entités Livre, Adherent, Categorie ou Emprunt.
 
 Elle sera représentée dans le diagramme UML des classes et dans les diagrammes consacrés à la sécurité.
@@ -714,7 +722,7 @@ Il distingue les attributs métier, les identifiants techniques et les associati
 
 **Précision :** ce diagramme est une représentation documentaire fondée sur la structure connue du projet. Les signatures exactes des méthodes et les types Doctrine doivent être confrontés aux fichiers PHP réels avant de le considérer comme une représentation exhaustive du code source.
 
-```
+```mermaid
 classDiagram
 direction TB
 
@@ -858,7 +866,7 @@ Ce diagramme détaille le fonctionnement des emprunts dans l'application Symfony
 
 #### 1. Diagramme UML des relations
 
-```
+```mermaid
 classDiagram
 direction LR
 
@@ -900,7 +908,7 @@ note for Emprunt "Chaque emprunt concerne\nun seul livre et un seul adhérent."
 
 #### 2. Diagramme du cycle de vie d'un emprunt
 
-```
+```mermaid
 flowchart TD
     A([Début de la demande]) --> B[Sélectionner un livre]
     B --> C[Sélectionner un adhérent]
@@ -970,7 +978,7 @@ Ce diagramme représente la relation entre les catégories et les livres dans l'
 
 #### 1. Diagramme UML des relations
 
-```
+```mermaid
 classDiagram
 direction LR
 
@@ -999,7 +1007,7 @@ note for Livre "Une catégorie est obligatoire"
 
 #### 2. Diagramme du fonctionnement de la gestion des catégories
 
-```
+```mermaid
 flowchart TD
     A([Gestion des catégories]) --> B{Action souhaitée}
 
@@ -1038,7 +1046,7 @@ flowchart TD
 
 #### 4. Exemple de représentation métier
 
-```
+```mermaid
 flowchart TB
     C1["Catégorie : Informatique"]
     C2["Catégorie : Histoire"]
@@ -1079,7 +1087,7 @@ Il distingue les comptes utilisateurs, les rôles attribués et les fonctionnali
 
 #### 1. Diagramme UML — Utilisateurs et rôles
 
-```
+```mermaid
 classDiagram
 direction TB
 
@@ -1130,7 +1138,7 @@ note for ROLE_ADMIN "Rôle administrateur"
 
 #### 2. Diagramme de contrôle des accès
 
-```
+```mermaid
 flowchart TD
     A([Utilisateur]) --> B[Page de connexion]
     B --> C{Authentification valide ?}
@@ -1182,7 +1190,7 @@ Cette matrice décrit les droits fonctionnels attendus d'après l'organisation c
 
 #### 4. Diagramme du processus d'administration des utilisateurs
 
-```
+```mermaid
 flowchart TD
     A([Administrateur connecté]) --> B[Accéder à la gestion des utilisateurs]
     B --> C{Action souhaitée}
@@ -1242,7 +1250,7 @@ Ce diagramme présente le cycle de gestion d'un livre dans l'application Symfony
 
 Il représente les opérations accessibles à un utilisateur authentifié.
 
-```
+```mermaid
 flowchart TB
     U([Utilisateur authentifié])
 
@@ -1263,7 +1271,7 @@ flowchart TB
 
 #### 2. Diagramme du processus de gestion des livres
 
-```
+```mermaid
 flowchart TD
     A([Gestion des livres]) --> B{Action souhaitée}
 
@@ -1305,7 +1313,7 @@ flowchart TD
 
 #### 3. Diagramme de classes UML - Gestion des livres
 
-```
+```mermaid
 classDiagram
 direction LR
 
@@ -1389,7 +1397,7 @@ Ce diagramme représente le parcours d'un adhérent depuis sa création jusqu'à
 
 #### 1. Diagramme du cycle de vie
 
-```
+```mermaid
 flowchart TD
     A([Début]) --> B[Accéder à la gestion des adhérents]
     B --> C{Choisir une opération}
@@ -1434,7 +1442,7 @@ flowchart TD
 
 #### 2. Diagramme UML - Classe Adherent
 
-```
+```mermaid
 classDiagram
     class Adherent {
         -int id
@@ -1495,7 +1503,7 @@ Ce diagramme représente le fonctionnement d'un emprunt dans l'application Symfo
 
 #### 1. Diagramme du cycle de vie
 
-```
+```mermaid
 flowchart TD
     A([Début]) --> B[Accéder à la gestion des emprunts]
     B --> C[Créer un nouvel emprunt]
@@ -1542,7 +1550,7 @@ flowchart TD
 
 #### 2. Diagramme des états d'un emprunt
 
-```
+```mermaid
 stateDiagram-v2
     [*] --> Creation
 
@@ -1573,7 +1581,7 @@ stateDiagram-v2
 
 #### 3. Diagramme UML - Relations entre les classes
 
-```
+```mermaid
 classDiagram
     class Livre {
         -int id
@@ -1631,29 +1639,35 @@ classDiagram
 | RG-09 | Un emprunt est considéré comme en retard si sa date prévue est dépassée et qu'il n'est pas retourné. |
 
 #### 5. Fonctionnement technique dans Symfony
+
 Le traitement métier est centralisé dans `EmpruntService`.
 
 **Création d'un emprunt :**
+
 1. Ouverture d'une transaction.
 2. Verrouillage pessimiste en écriture du livre.
 3. Vérification avec `EmpruntRepository::hasEmpruntEnCoursPourLivre($livre)`.
 4. Refus si un emprunt est déjà en cours.
 5. Création et persistance de l'emprunt.
 6. Validation de la transaction.
+
 **Retour d'un emprunt :**
+
 1. Ouverture d'une transaction.
 2. Verrouillage pessimiste en écriture de l'emprunt.
 3. Vérification que le retour n'a pas déjà été enregistré.
 4. Enregistrement de `dateRetourEffective`.
 5. Validation de la transaction.
+
 Ces mécanismes limitent les risques de double emprunt et de double retour lors d'opérations concurrentes.
 
 ### 14. Vérification de disponibilité - Contrôle des emprunts actifs
+
 Ce diagramme représente le mécanisme de contrôle permettant de déterminer si un livre est disponible avant la création d'un nouvel emprunt.
 
 #### 1. Diagramme de vérification de disponibilité
 
-```
+```mermaid
 flowchart TD
     A([Début]) --> B[Demander un emprunt]
     B --> C[Sélectionner un livre]
@@ -1681,7 +1695,7 @@ flowchart TD
 
 #### 2. Diagramme des états de disponibilité d'un livre
 
-```
+```mermaid
 stateDiagram-v2
     [*] --> Disponible
 
@@ -1711,7 +1725,7 @@ stateDiagram-v2
 
 #### 3. Diagramme UML - Classes impliquées
 
-```
+```mermaid
 classDiagram
     class EmpruntService {
         +creerEmprunt(livre, adherent, dateRetourPrevue)
@@ -1748,9 +1762,9 @@ classDiagram
 #### 4. Règle de contrôle d'un emprunt actif
 
 Un emprunt est considéré comme actif lorsque :
-```
-date_retour_effective IS NULL
-```
+
+`date_retour_effective IS NULL`
+
 La recherche doit donc identifier un emprunt associé au livre sélectionné dont la date de retour effective n'est pas renseignée.
 
 | **Situation** | **Résultat** | **Action** |
@@ -1761,11 +1775,13 @@ La recherche doit donc identifier un emprunt associé au livre sélectionné don
 | Plusieurs demandes simultanées | Contrôle séquentiel par verrouillage | Éviter les doubles emprunts |
 
 #### 5. Protection contre les accès concurrents
+
 Le verrouillage pessimiste en écriture du livre est essentiel.
 
 Il permet de protéger le contrôle de disponibilité lorsqu'un utilisateur tente d'emprunter un livre au même moment qu'un autre utilisateur.
 
 Le déroulement attendu est :
+
 1. La première transaction verrouille le livre.
 2. Elle vérifie l'absence d'emprunt actif.
 3. Elle crée l'emprunt et valide la transaction.
@@ -1780,7 +1796,7 @@ Ce diagramme représente le fonctionnement du tableau de bord de l'application S
 
 #### 1. Diagramme de fonctionnement général
 
-```
+```mermaid
 flowchart TD
     A([Accès au tableau de bord]) --> B[HomeController]
     B --> C[Interroger les repositories Doctrine]
@@ -1816,7 +1832,7 @@ flowchart TD
 
 #### 2. Diagramme UML - Architecture du tableau de bord
 
-```
+```mermaid
 classDiagram
     class HomeController {
         +index()
@@ -1877,7 +1893,7 @@ classDiagram
 
 #### 3. Diagramme de calcul des statistiques
 
-```
+```mermaid
 flowchart TD
     A([Début du calcul]) --> B[Compter tous les livres]
     B --> C[Compter tous les adhérents]
@@ -1912,7 +1928,7 @@ flowchart TD
 
 #### 5. Diagramme d'affichage des cinq derniers emprunts
 
-```
+```mermaid
 flowchart TD
     A([Demande des derniers emprunts]) --> B[Interroger EmpruntRepository]
     B --> C[Trier par dateEmprunt décroissante]
@@ -1935,7 +1951,9 @@ flowchart TD
 ```
 
 #### 6. Résultat attendu dans l'application
+
 Le tableau de bord regroupe les informations suivantes :
+
 - Nombre total de livres.
 - Nombre total d'adhérents.
 - Nombre d'emprunts actuellement actifs.
@@ -1950,7 +1968,7 @@ Ce diagramme représente le fonctionnement de l'administration des comptes utili
 
 #### 1. Diagramme général - Gestion des utilisateurs
 
-```
+```mermaid
 flowchart TD
     A([Début]) --> B[Accéder à l'administration]
     B --> C{Utilisateur administrateur ?}
@@ -1996,9 +2014,10 @@ flowchart TD
 ```
 
 #### 2. Diagramme UML — Utilisateurs et rôles
+
 Dans cette application, les rôles sont stockés dans l'attribut `roles` de l'entité `User`. Ils ne constituent pas des entités Doctrine indépendantes.
 
-```
+```mermaid
 classDiagram
     class User {
         -int id
@@ -2052,11 +2071,13 @@ classDiagram
 ```
 
 #### 3. Diagramme — Attribution et contrôle des rôles
+
 L'application utilise deux rôles principaux :
+
 - `ROLE_USER` : accès aux fonctionnalités courantes de gestion de la bibliothèque.
 - `ROLE_ADMIN` : accès supplémentaire à l'administration des utilisateurs.
 
-```
+```mermaid
 flowchart TD
     A([Connexion utilisateur]) --> B[Symfony Security]
     B --> C[Identifier le compte]
@@ -2106,7 +2127,7 @@ flowchart TD
 
 #### 5. Sécurité des comptes utilisateurs
 
-```
+```mermaid
 flowchart TD
     A([Création ou modification d'un compte]) --> B[Validation du formulaire]
     B --> C{Email valide et unique ?}
@@ -2126,6 +2147,7 @@ flowchart TD
 ```
 
 Les protections mises en œuvre comprennent notamment :
+
 - Stockage des mots de passe sous forme hachée.
 - Utilisation de Symfony Security pour l'authentification.
 - Attribution du rôle `ROLE_USER` par défaut dans `getRoles()`.
@@ -2166,7 +2188,7 @@ Ce diagramme représente le parcours d'authentification de l'application Symfony
 
 #### 1. Diagramme de séquence - Connexion
 
-```
+```mermaid
 sequenceDiagram
     autonumber
 
@@ -2211,7 +2233,7 @@ sequenceDiagram
 
 #### 2. Diagramme de flux – Connexion et déconnexion
 
-```
+```mermaid
 flowchart TD
     A([Début]) --> B[Accès à la page de connexion]
     B --> C[Affichage du formulaire]
@@ -2247,7 +2269,7 @@ flowchart TD
 
 #### 3. Diagramme UML – Composants de l'authentification
 
-```
+```mermaid
 classDiagram
     direction TB
 
@@ -2328,7 +2350,7 @@ Ce diagramme représente le contrôle des droits d'accès dans l'application Sym
 
 #### 1. Diagramme de flux – Vérification des autorisations
 
-```
+```mermaid
 flowchart TD
     A([Début]) --> B[Utilisateur authentifié]
     B --> C[Demande d'accès à une fonctionnalité]
@@ -2357,7 +2379,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Contrôle des rôles
 
-```
+```mermaid
 sequenceDiagram
     autonumber
 
@@ -2397,7 +2419,7 @@ sequenceDiagram
 
 #### 3. Diagramme UML – Gestion des rôles et autorisations
 
-```
+```mermaid
 classDiagram
     direction TB
 
@@ -2478,13 +2500,14 @@ classDiagram
 **Point de vigilance :** la matrice ci-dessus représente le périmètre fonctionnel retenu pour le diagramme. Les autorisations exactes doivent rester cohérentes avec les attributs `IsGranted`, les contrôleurs et la configuration `security.yaml` réellement présents dans le projet. Le rôle `ROLE_ADMIN` hérite fonctionnellement des droits de `ROLE_USER` ; cela ne signifie pas nécessairement qu'une hiérarchie Symfony `role_hierarchy` est configurée.
 
 ### 19. Protection CSRF - Validation des formulaires et de la déconnexion
+
 Ce diagramme représente la protection contre les attaques CSRF (Cross-Site Request Forgery) dans l'application Symfony.
 
 Le principe consiste à associer un jeton CSRF à chaque formulaire protégé. Lors de la soumission, Symfony vérifie que le jeton transmis est valide avant d'autoriser le traitement de la requête.
 
 #### 1. Diagramme de flux – Validation d'un formulaire
 
-```
+```mermaid
 flowchart TD
     A([Début]) --> B[Utilisateur demande un formulaire]
     B --> C[Symfony génère un jeton CSRF]
@@ -2515,7 +2538,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Protection CSRF des formulaires
 
-```
+```mermaid
 sequenceDiagram
     autonumber
 
@@ -2561,9 +2584,10 @@ sequenceDiagram
 ```
 
 #### 3. Diagramme de séquence – Protection CSRF de la déconnexion
+
 Dans ton projet, la déconnexion utilise une requête `POST /logout` protégée par un jeton CSRF associé à l'identifiant `logout`.
 
-```
+```mermaid
 sequenceDiagram
     autonumber
 
@@ -2593,7 +2617,7 @@ sequenceDiagram
 
 #### 4. Diagramme UML – Composants de protection CSRF
 
-```
+```mermaid
 classDiagram
     direction TB
 
@@ -2652,6 +2676,7 @@ classDiagram
 | RG-CSRF-07 | Session | La session est invalidée après une déconnexion valide. |
 
 #### 6. Vérifications réalisées dans le projet
+
 Les tests suivants ont déjà été effectués :
 
 | Test | Résultat |
@@ -2667,11 +2692,12 @@ Les tests suivants ont déjà été effectués :
 **Point important :** la protection CSRF ne remplace pas la validation métier des données. Elle protège contre les soumissions de requêtes non autorisées ; les contraintes Symfony et les contrôles métier vérifient ensuite la cohérence des données transmises.
 
 ### 20. Sécurité HTTP - En-têtes, CSP et restrictions Apache
+
 Ce diagramme représente les protections HTTP configurées dans l'environnement de production locale de ton application Symfony. Il couvre les en-têtes de sécurité, la politique CSP (*Content Security Policy*), les restrictions Apache et la protection des fichiers sensibles.
 
 #### 1. Diagramme de flux – Sécurisation d'une requête HTTP
 
-```
+```mermaid
 flowchart TD
     A([Début]) --> B[Navigateur utilisateur]
     B --> C[Envoi d'une requête HTTP]
@@ -2703,7 +2729,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Protection HTTP et Apache
 
-```
+```mermaid
 sequenceDiagram
     autonumber
 
@@ -2740,7 +2766,7 @@ sequenceDiagram
 
 #### 3. Diagramme de composants – Configuration de sécurité HTTP
 
-```
+```mermaid
 flowchart TB
     subgraph CLIENT["Client"]
         B[Navigateur Web]
@@ -2795,7 +2821,7 @@ flowchart TB
 
 La politique CSP actuellement configurée dans ton projet est :
 
-```
+`
 default-src 'self';
 script-src 'self' https://cdn.jsdelivr.net;
 script-src-attr 'none';
@@ -2807,11 +2833,11 @@ connect-src 'none';
 base-uri 'self';
 form-action 'self';
 frame-ancestors 'self';
-```
+`
 
 Diagramme de synthèse :
 
-```
+```mermaid
 flowchart TD
     A[Content-Security-Policy] --> B[default-src]
     A --> C[script-src]
@@ -2908,13 +2934,14 @@ Les fichiers suivants ont notamment été vérifiés comme inaccessibles depuis 
 ---
 
 ### 21. Sauvegarde - Export MariaDB et archivage des fichiers
+
 Ce diagramme représente le processus de sauvegarde du projet Symfony. Il couvre l'export des bases MariaDB, l'archivage des fichiers de l'application, le chiffrement des sauvegardes et leur vérification avant copie sur le support USB.
 
 Le processus correspond au fonctionnement du script `sauvegarde_chiffree_symfony.sh`.
 
 #### 1. Diagramme de flux – Processus global de sauvegarde
 
-```
+```mermaid
 flowchart TD
     A([Début de la sauvegarde]) --> B[Vérification du support USB]
     B --> C{Support USB disponible ?}
@@ -2960,7 +2987,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Export MariaDB et archivage
 
-```
+```mermaid
 sequenceDiagram
     autonumber
 
@@ -3013,7 +3040,7 @@ sequenceDiagram
 
 #### 3. Diagramme d'architecture – Organisation des sauvegardes
 
-```
+```mermaid
 flowchart TB
     subgraph PROJET["Projet Symfony"]
         APP[Application Symfony]
@@ -3081,6 +3108,7 @@ Les trois bases de données sont sauvegardées :
 | `symfony_test` | Environnement de tests PHPUnit |
 
 Le fichier SQL contient les structures des tables, les données et les informations nécessaires à la restauration.
+
 **Archivage des fichiers**
 L'archive contient notamment :
 
@@ -3099,7 +3127,7 @@ L'archive contient notamment :
 
 #### 5. Diagramme de sécurité – Chiffrement et intégrité
 
-```
+```mermaid
 flowchart TD
     A[Fichiers de sauvegarde] --> B[Chiffrement GPG AES256]
     B --> C[Fichiers chiffrés]
@@ -3160,7 +3188,7 @@ Ce diagramme présente la sécurisation des sauvegardes du projet Symfony par ch
 
 #### 1. Diagramme de flux – Chiffrement et vérification
 
-```
+```mermaid
 flowchart TD
     A([Début du traitement]) --> B[Identifier les fichiers de sauvegarde]
     B --> C{Sauvegardes présentes ?}
@@ -3196,7 +3224,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Opérations cryptographiques
 
-```
+```mermaid
 sequenceDiagram
     actor Admin as Administrateur
     participant Script as Script de sauvegarde
@@ -3240,7 +3268,7 @@ sequenceDiagram
 
 #### 3. Diagramme d'architecture – Protection des sauvegardes
 
-```
+```mermaid
 flowchart TB
     subgraph SOURCE["Sources des sauvegardes"]
         DB[(MariaDB)]
@@ -3320,11 +3348,12 @@ flowchart TB
 Dans le projet, les opérations de chiffrement, de déchiffrement de contrôle et de comparaison SHA-256 ont été exécutées avec succès.
 
 ### 23. Restauration - Déchiffrement, restauration et contrôle des données
+
 Ce diagramme décrit la procédure de restauration du projet Symfony à partir des sauvegardes chiffrées GPG : déchiffrement, import des bases MariaDB, vérification des données et contrôle de cohérence.
 
 #### 1. Diagramme de flux – Procédure complète de restauration
 
-```
+```mermaid
 flowchart TD
     A([Début de la restauration]) --> B[Identifier le dossier de sauvegarde]
     B --> C{Fichiers chiffrés présents ?}
@@ -3370,7 +3399,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Déchiffrement et import MariaDB
 
-```
+```mermaid
 sequenceDiagram
     actor Admin as Administrateur
     participant Script as Procédure de restauration
@@ -3416,7 +3445,7 @@ sequenceDiagram
 
 #### 3. Diagramme d'architecture – Environnement de restauration
 
-```
+```mermaid
 flowchart TB
     subgraph SUPPORT["Support de sauvegarde"]
         USB1["Dump MariaDB chiffré"]
@@ -3492,6 +3521,7 @@ flowchart TB
 | RG-REST-11 | Exécuter les tests de validation. | Tests réussis |
 
 #### 5. Résultats de la restauration déjà réalisée
+
 La restauration de contrôle effectuée le 29 novembre 2026 a permis de vérifier les trois bases dans des bases temporaires distinctes.
 
 | Base d'origine | Base restaurée | Résultat |
@@ -3507,6 +3537,7 @@ Les nombres d'enregistrements ont été comparés et correspondaient :
 Les versions de migrations Doctrine correspondaient également.
 
 **Résultat :** le déchiffrement, l'import SQL et les contrôles de cohérence des trois bases ont été validés. Cette opération constitue une restauration de contrôle dans des bases temporaires ; elle ne signifie pas que les bases de production courantes ont été remplacées.
+
 **Recommandation :** conserver cette séparation entre restauration temporaire et restauration opérationnelle. Elle permet de tester une sauvegarde sans risquer d'écraser les bases utilisées par l'application.
 
 ### 24. Cycle de vie Docker - Installation, démarrage, arrêt et suppression
@@ -3521,7 +3552,7 @@ Il tient compte des scripts présents à la racine du projet :
 
 #### 1. Diagramme de flux – Cycle de vie Docker
 
-```
+```mermaid
 flowchart TD
     A([Début]) --> B{Docker installé ?}
 
@@ -3566,7 +3597,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Commandes Docker
 
-```
+```mermaid
 sequenceDiagram
     actor Admin as Administrateur
     participant Scripts as Scripts du projet
@@ -3602,7 +3633,7 @@ sequenceDiagram
 
 #### 3. Diagramme d'architecture – Services Docker
 
-```
+```mermaid
 flowchart TB
     ADMIN["Administrateur"]
 
@@ -3633,7 +3664,7 @@ flowchart TB
 
 #### 4. États du cycle de vie Docker
 
-```
+```mermaid
 stateDiagram-v2
     [*] --> NonInstalle
 
@@ -3681,13 +3712,14 @@ stateDiagram-v2
 Les diagrammes décrivent le fonctionnement attendu du cycle de vie. Pour garantir une correspondance exacte avec les scripts, les commandes de suppression doivent être vérifiées dans `docker_remove.sh`, notamment concernant les volumes et les images.
 
 ### 25. Stratégie de tests - Tests unitaires, intégration et fonctionnels
+
 Ce diagramme présente la stratégie de validation de l'application Symfony. Elle repose sur trois niveaux de tests complémentaires : les tests unitaires, les tests d'intégration et les tests fonctionnels.
 
 L'objectif est de vérifier séparément les composants, leurs interactions avec la base de données et le comportement de l'application dans son ensemble.
 
 #### 1. Diagramme de flux – Organisation de la stratégie de tests
 
-```
+```mermaid
 flowchart TD
     A([Début de la campagne de tests]) --> B[Préparer l'environnement de test]
     B --> C[Configurer APP_ENV=test]
@@ -3723,7 +3755,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Exécution PHPUnit
 
-```
+```mermaid
 sequenceDiagram
     actor Dev as Développeur
     participant PHPUnit
@@ -3760,7 +3792,7 @@ sequenceDiagram
 
 #### 3. Diagramme d'architecture – Pyramide de tests
 
-```
+```mermaid
 flowchart TB
     subgraph FONCTIONNELS["Niveau 3 - Tests fonctionnels"]
         F1["Contrôleurs Symfony"]
@@ -3808,6 +3840,7 @@ Les tests unitaires vérifient le comportement individuel des composants sans d�
 **Résultat déjà obtenu :**
 - 48 tests unitaires.
 - 121 assertions.
+
 ##### 4.2 Tests d'intégration
 Les tests d'intégration vérifient la communication entre plusieurs composants, notamment Doctrine et MariaDB.
 
@@ -3837,7 +3870,7 @@ Les tests fonctionnels vérifient les comportements de l'application à travers 
 
 #### 5. Diagramme de couverture fonctionnelle
 
-```
+```mermaid
 flowchart TD
     A["Application Symfony"] --> B["Gestion documentaire"]
     A --> C["Gestion des utilisateurs"]
@@ -3920,7 +3953,7 @@ Ce diagramme décrit la construction de l'image Docker de production, la configu
 
 #### 1. Diagramme de flux – Construction et lancement
 
-```
+```mermaid
 flowchart TD
     A([Début du déploiement local]) --> B[Vérifier Docker et Docker Compose]
     B --> C{Environnement disponible ?}
@@ -3966,7 +3999,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Construction et démarrage
 
-```
+```mermaid
 sequenceDiagram
     actor Admin as Administrateur
     participant Docker as Docker Compose
@@ -4002,7 +4035,7 @@ sequenceDiagram
 
 #### 3. Diagramme de composants – Environnement de production locale
 
-```
+```mermaid
 flowchart TB
     subgraph HOTE["Machine hôte Ubuntu"]
         NAV["Navigateur Web"]
@@ -4042,7 +4075,7 @@ flowchart TB
 
 #### 4. Diagramme d'état – Cycle de vie du service web-prod
 
-```
+```mermaid
 stateDiagram-v2
     [*] --> NonConstruit
 
@@ -4092,49 +4125,31 @@ stateDiagram-v2
 
 Depuis la racine du projet :
 
-```
-cd /var/www/html/Studi/Projet_Symfony
-```
+`cd /var/www/html/Studi/Projet_Symfony`
 
 **Vérifier la configuration Docker Compose :**
-```
-docker compose config --quiet
-```
+`docker compose config --quiet`
 
 **Construire et démarrer la production locale :**
-```
-docker compose up -d --build web-prod
-```
+`docker compose up -d --build web-prod`
 
 **Vérifier Apache :**
-```
-docker compose exec web-prod apache2ctl -t
-```
+`docker compose exec web-prod apache2ctl -t`
 
 **Vérifier l'environnement Symfony :**
-```
-docker compose exec web-prod php bin/console about --env=prod
-```
+`docker compose exec web-prod php bin/console about --env=prod`
 
 **Vérifier les migrations :**
-```
-docker compose exec web-prod php bin/console doctrine:migrations:status --env=prod
-```
+`docker compose exec web-prod php bin/console doctrine:migrations:status --env=prod`
 
 **Vérifier le schéma Doctrine :**
-```
-docker compose exec web-prod php bin/console doctrine:schema:validate --env=prod
-```
+`docker compose exec web-prod php bin/console doctrine:schema:validate --env=prod`
 
 **Consulter les journaux :**
-```
-docker compose logs --tail=100 web-prod
-```
+`docker compose logs --tail=100 web-prod`
 
 **Accéder à l'application :**
-```
-http://localhost:3002
-```
+`http://localhost:3002`
 
 #### 7. Critères de validation du déploiement
 
@@ -4174,7 +4189,7 @@ Ce diagramme représente le parcours d'un utilisateur de la bibliothèque depuis
 
 #### 1. Diagramme de flux – Parcours général de l'utilisateur
 
-```
+```mermaid
 flowchart TD
     A([Ouverture de l'application]) --> B[Accéder à l'application]
     B --> C{Utilisateur authentifié ?}
@@ -4233,7 +4248,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Connexion et navigation
 
-```
+```mermaid
 sequenceDiagram
     actor Utilisateur
     participant Navigateur
@@ -4297,7 +4312,7 @@ sequenceDiagram
 
 #### 3. Diagramme de navigation – Rubriques de l'application
 
-```
+```mermaid
 flowchart TB
     LOGIN["Page de connexion"]
     DASH["Tableau de bord"]
@@ -4351,7 +4366,7 @@ flowchart TB
 
 #### 4. Diagramme de navigation selon les rôles
 
-```
+```mermaid
 flowchart TD
     A([Utilisateur connecté]) --> B[Charger les rôles]
     B --> C{Rôle de l'utilisateur}
@@ -4396,6 +4411,7 @@ flowchart TD
 | PAR-10 | Fin de session | Une déconnexion valide invalide la session et redirige vers `/login`. |
 
 #### 6. Synthèse du parcours
+
 Le parcours utilisateur repose sur cinq étapes :
 1. **Accès :** ouverture de l'application et affichage de la connexion si nécessaire.
 2. **Authentification :** vérification des identifiants et création de la session.
@@ -4404,11 +4420,12 @@ Le parcours utilisateur repose sur cinq étapes :
 5. **Déconnexion :** validation CSRF, invalidation de la session et retour à la page de connexion.
 
 ### 28. Parcours administrateur - Accès aux fonctions d'administration
+
 Ce diagramme représente le parcours d'un administrateur disposant du rôle `ROLE_ADMIN`. Il décrit son authentification, l'accès à l'administration des utilisateurs, les opérations de gestion et les contrôles de sécurité associés.
 
 #### 1. Diagramme de flux – Parcours administrateur
 
-```
+```mermaid
 flowchart TD
     A([Ouverture de l'application]) --> B[Accéder à la page de connexion]
     B --> C[Saisir adresse e-mail et mot de passe]
@@ -4472,7 +4489,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Authentification et accès administrateur
 
-```
+```mermaid
 sequenceDiagram
     actor Admin as Administrateur
     participant Browser as Navigateur
@@ -4538,7 +4555,7 @@ sequenceDiagram
 
 #### 3. Diagramme de composants – Administration des utilisateurs
 
-```
+```mermaid
 flowchart TB
     ADMIN["Administrateur"]
 
@@ -4584,7 +4601,7 @@ flowchart TB
 
 #### 4. Diagramme UML – Structure de l'administration
 
-```
+```mermaid
 classDiagram
     class UserController {
         +index()
@@ -4678,6 +4695,7 @@ Cette matrice représente les droits fonctionnels définis pour le projet. Leur 
 - Les mots de passe ne doivent jamais être enregistrés en clair.
 
 #### 7. Synthèse du parcours administrateur
+
 Le parcours comprend six étapes :
 1. Authentification avec les identifiants personnels.
 2. Chargement des rôles et vérification de `ROLE_ADMIN`.
@@ -4687,11 +4705,12 @@ Le parcours comprend six étapes :
 6. Déconnexion sécurisée et invalidation de la session.
 
 ### 29. Parcours d'un emprunt - Interaction entre utilisateur, contrôleur, service et base de données
+
 Ce diagramme représente le cycle de création d'un emprunt dans l'application Symfony. Il détaille les interactions entre l'utilisateur, le `EmpruntController`, le `EmpruntService`, les repositories Doctrine et MariaDB, notamment les contrôles de disponibilité et la gestion transactionnelle.
 
 #### 1. Diagramme de flux – Création d'un emprunt
 
-```
+```mermaid
 flowchart TD
     A([Début]) --> B[Utilisateur connecté]
     B --> C[Accéder à la gestion des emprunts]
@@ -4734,7 +4753,7 @@ flowchart TD
 
 #### 2. Diagramme de séquence – Interaction entre les composants
 
-```
+```mermaid
 sequenceDiagram
     actor User as Utilisateur
     participant Browser as Navigateur
@@ -4794,7 +4813,7 @@ sequenceDiagram
 
 #### 3. Diagramme de composants – Architecture du traitement
 
-```
+```mermaid
 flowchart TB
     USER["Utilisateur"]
 
@@ -4852,7 +4871,7 @@ flowchart TB
 
 #### 4. Diagramme UML – Classes impliquées dans un emprunt
 
-```
+```mermaid
 classDiagram
     class EmpruntController {
         +new(Request request)
@@ -4917,7 +4936,7 @@ classDiagram
 
 Le retour est également traité par `EmpruntService`, avec une transaction et un verrouillage pessimiste sur l'emprunt.
 
-```
+```mermaid
 sequenceDiagram
     actor User as Utilisateur
     participant Browser as Navigateur
@@ -4987,15 +5006,18 @@ Le parcours d'un emprunt repose sur les responsabilités suivantes :
 4. **Repositories Doctrine :** chargent les données et vérifient la disponibilité.
 5. **MariaDB :** applique les verrouillages et enregistre les données.
 6. **Contrôleur :** retourne le résultat à l'utilisateur.
+
 **Point technique important :** le verrouillage pessimiste du livre et la vérification de l'existence d'un emprunt actif permettent d'éviter que deux utilisateurs créent simultanément un emprunt pour le même livre. La transaction garantit la cohérence de l'opération.
 
 ### 30. Parcours de retour - Enregistrement et clôture d'un emprunt
+
 Ce diagramme représente le processus de retour d'un livre : identification de l'emprunt en cours, contrôle de son état, enregistrement de la date effective de retour et clôture de l'emprunt dans la base MariaDB.
 
 Il reprend le fonctionnement validé de `EmpruntService` : transaction Doctrine, verrouillage pessimiste de l'emprunt et refus d'un second retour sur un emprunt déjà clôturé.
 
 #### 1. Diagramme de flux – Étapes du retour
-```
+
+```mermaid
 flowchart TD
     A([Début du retour]) --> B[Utilisateur connecté]
     B --> C[Accéder à la liste des emprunts]
@@ -5028,7 +5050,8 @@ flowchart TD
 ```
 
 #### 2. Diagramme de séquence – Interaction des composants
-```
+
+```mermaid
 sequenceDiagram
     actor U as Utilisateur
     participant B as Navigateur
@@ -5077,7 +5100,7 @@ sequenceDiagram
 
 #### 3. Diagramme d'activité – Traitement métier
 
-```
+```mermaid
 flowchart TD
     A([Début]) --> B[Recevoir la demande de retour]
     B --> C[Identifier l'emprunt]
@@ -5106,7 +5129,7 @@ flowchart TD
 
 #### 4. Diagramme UML – Relations entre les composants
 
-```
+```mermaid
 classDiagram
     class EmpruntController {
         +index()
@@ -5164,7 +5187,7 @@ classDiagram
 
 #### 5. Diagramme d'états – Cycle de vie d'un emprunt
 
-```
+```mermaid
 stateDiagram-v2
     [*] --> EnCours : Création de l'emprunt
 

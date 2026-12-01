@@ -5,7 +5,7 @@
 | N° | Diagramme | Contenu |
 |---|---|---|
 | 1 | [Architecture globale](#1-diagramme-architecture-globale---vue-densemble-de-lapplication) | Vue d'ensemble de l'application |
-| 2 | [Architecture Docker](#2-architecture-docker---conteneurs,-services-et-communications) | Conteneurs, services et communications |
+| 2 | [Architecture Docker](#2-architecture-docker---conteneurs-services-et-communications) | Conteneurs, services et communications |
 | 3 | Architecture applicative Symfony | Controllers, Services, Entities, Repositories, Forms, Templates |
 | 4 | Architecture des environnements | Développement, production locale et tests |
 | 5 | Architecture réseau | Ports, connexions et flux entre conteneurs |

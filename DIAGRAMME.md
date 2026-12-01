@@ -4,7 +4,7 @@
 
 | N° | Diagramme | Contenu |
 |---|---|---|
-| 1 | Architecture globale | Vue d'ensemble de l'application |
+| 1 | [Architecture globale](#1.-diagramme-architecture-globale-vue-densemble-de-lapplication) | Vue d'ensemble de l'application |
 | 2 | Architecture Docker | Conteneurs, services et communications |
 | 3 | Architecture applicative Symfony | Controllers, Services, Entities, Repositories, Forms, Templates |
 | 4 | Architecture des environnements | Développement, production locale et tests |

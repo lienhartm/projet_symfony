@@ -5,10 +5,10 @@
 | N° | Diagramme | Contenu |
 |---|---|---|
 | 1 | [Architecture globale](#1-diagramme-architecture-globale---vue-densemble-de-lapplication) | Vue d'ensemble de l'application |
-| 2 | [Architecture Docker](#2-architecture-docker---conteneurs-services-et-communications) | Conteneurs, services et communications |
-| 3 | Architecture applicative Symfony | Controllers, Services, Entities, Repositories, Forms, Templates |
-| 4 | Architecture des environnements | Développement, production locale et tests |
-| 5 | Architecture réseau | Ports, connexions et flux entre conteneurs |
+| 2 | [Architecture Docker](#2-diagramme-architecture-docker---conteneurs-services-et-communications) | Conteneurs, services et communications |
+| 3 | [Architecture applicative Symfony](#3-diagramme-architecture-applicative-symfony---controllers-services-entities-repositories-forms-templates) | Controllers, Services, Entities, Repositories, Forms, Templates |
+| 4 | [Architecture des environnements](#4-diagramme-architecture-des-environnements---développement-production-locale-et-tests) | Développement, production locale et tests |
+| 5 | [Architecture réseau](#5-diagramme-architecture-réseau---ports-connexions-et-flux-entre-conteneurs) | Ports, connexions et flux entre conteneurs |
 
 ---
 

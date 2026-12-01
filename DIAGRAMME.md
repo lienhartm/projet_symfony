@@ -1245,12 +1245,12 @@ flowchart TD
 
 | N° | Diagramme | Contenu |
 |---|---|---|
-| 11 | Gestion des livres | Création, modification, consultation et suppression |
-| 12 | Gestion des adhérents | Cycle de vie d'un adhérent |
-| 13 | Cycle de vie d'un emprunt | Création, validation et retour |
-| 14 | Vérification de disponibilité | Contrôle des emprunts actifs |
-| 15 | Tableau de bord | Calcul des statistiques et affichage des derniers emprunts |
-| 16 | Administration | Gestion des utilisateurs et des rôles |
+| 11 | [Gestion des livres](#11-gestion-des-livres---création-modification-consultation-et-suppression) | Création, modification, consultation et suppression |
+| 12 | [Gestion des adhérents](#12-gestion-des-adhérents---cycle-de-vie-dun-adhérent) | Cycle de vie d'un adhérent |
+| 13 | [Cycle de vie d'un emprunt](#13-cycle-de-vie-d-un-emprunt---création-validation-et-retour) | Création, validation et retour |
+| 14 | [Vérification de disponibilité](#14-vérification-de-disponibilité---contrôle-des-emprunts-actifs) | Contrôle des emprunts actifs |
+| 15 | [Tableau de bord](#15-tableau-de-bord---calcul-des-statistiques-et-affichage-des-derniers-emprunts) | Calcul des statistiques et affichage des derniers emprunts |
+| 16 | [Administration](#16-administration---gestion-des-utilisateurs-et-des-rôles) | Gestion des utilisateurs et des rôles |
 
 ---
 

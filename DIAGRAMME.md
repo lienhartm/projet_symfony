@@ -1,5 +1,7 @@
 # Diagramme du projet_symfony
+
 ## 1. Architecture générale
+
 | N° | Diagramme | Contenu |
 |---|---|---|
 | 1 | [Architecture globale](#1-diagramme-architecture-globale---vue-densemble-de-lapplication) | Vue d'ensemble de l'application |
@@ -7,10 +9,14 @@
 | 3 | [Architecture applicative Symfony](#3-diagramme-architecture-applicative-symfony---controllers-services-entities-repositories-forms-templates) | Controllers, Services, Entities, Repositories, Forms, Templates |
 | 4 | [Architecture des environnements](#4-diagramme-architecture-des-environnements---développement-production-locale-et-tests) | Développement, production locale et tests |
 | 5 | [Architecture réseau](#5-architecture-réseau---ports-connexions-et-flux-entre-conteneurs) | Ports, connexions et flux entre conteneurs |
+
 ---
+
 ### 1. Diagramme Architecture globale - Vue d'ensemble de l'application
+
 Il représente les principaux composants du projet, leurs interactions et les trois bases de données utilisées selon l'environnement.
 Ce diagramme constitue la vue générale du système. Les diagrammes suivants pourront détailler séparément l'architecture interne Symfony, le modèle de données, les processus métier, la sécurité et l'infrastructure.
+
 ```mermaid
 flowchart TB
     %% Utilisateur
@@ -346,10 +352,15 @@ flowchart TB
 #### Relations entre les composants
 
 1. **Controllers et Forms**
+
 Les contrôleurs construisent les formulaires Symfony, traitent les soumissions et déclenchent les opérations correspondantes.
+
 2. **Controllers et Services**
+
 `EmpruntController` délègue la création et le retour des livres à `EmpruntService`, afin de centraliser les règles métier et la gestion transactionnelle.
+
 3. **Services et Repositories**
+
 `EmpruntService` utilise les repositories pour récupérer les livres et emprunts concernés, notamment pour vérifier la disponibilité d'un livre.
 
 4. **Repositories et Entities**
@@ -1075,7 +1086,6 @@ flowchart TB
 | RG-CAT-05 | Une catégorie peut contenir plusieurs livres. |
 | RG-CAT-06 | Chaque livre doit être associé à une catégorie existante. |
 | RG-CAT-07 | La suppression d'une catégorie contenant des livres est interdite. |
-
 
 ### 10. Gestion des utilisateurs - Utilisateurs, rôles et droits d'accès
 
@@ -2491,6 +2501,7 @@ classDiagram
 | Suppression des utilisateurs | ❌ | ✅ |
 
 #### 5. Règles de gestion
+
 - RG-AUTH-01 : tout utilisateur authentifié possède au minimum le rôle `ROLE_USER`.
 - RG-AUTH-02 : le rôle `ROLE_ADMIN` donne accès aux fonctionnalités courantes et à l'administration des utilisateurs.
 - RG-AUTH-03 : un utilisateur `ROLE_USER` ne peut pas accéder à la gestion des comptes.
@@ -2883,6 +2894,7 @@ flowchart TD
 | Fichiers sensibles | Accès interdit | Empêche la consultation des fichiers de configuration et journaux. |
 
 Les fichiers suivants ont notamment été vérifiés comme inaccessibles depuis HTTP :
+
 - .env
 - .env.prod.local
 - composer.json
@@ -3099,6 +3111,7 @@ flowchart TB
 #### 4. Contenu des sauvegardes
 
 **Export MariaDB**
+
 Les trois bases de données sont sauvegardées :
 
 | Base | Utilisation |
@@ -3110,6 +3123,7 @@ Les trois bases de données sont sauvegardées :
 Le fichier SQL contient les structures des tables, les données et les informations nécessaires à la restauration.
 
 **Archivage des fichiers**
+
 L'archive contient notamment :
 
 | Élément | Sauvegarde |
@@ -3531,9 +3545,11 @@ La restauration de contrôle effectuée le 29 novembre 2026 a permis de vérifie
 | `symfony_test` | `symfony_test_restore` | Conforme |
 
 Les nombres d'enregistrements ont été comparés et correspondaient :
+
 - `symfony_test` : 4 utilisateurs, 2 catégories, 6 livres, 6 emprunts, 13 adhérents et 2 migrations.
 - `symfony` : 2 utilisateurs, 6 catégories, 16 livres, 9 emprunts, 5 adhérents et 2 migrations.
 - `symfony_prod` : 1 utilisateur, aucune catégorie, aucun livre, aucun emprunt, aucune adhérente et 2 migrations.
+
 Les versions de migrations Doctrine correspondaient également.
 
 **Résultat :** le déchiffrement, l'import SQL et les contrôles de cohérence des trois bases ont été validés. Cette opération constitue une restauration de contrôle dans des bases temporaires ; elle ne signifie pas que les bases de production courantes ont été remplacées.
@@ -3545,6 +3561,7 @@ Les versions de migrations Doctrine correspondaient également.
 Ce diagramme représente le cycle de vie de l'environnement Docker du projet Symfony : première installation, construction des conteneurs, démarrage des services, arrêt et suppression de l'environnement.
 
 Il tient compte des scripts présents à la racine du projet :
+
 - `first_instal.sh` : première installation.
 - `docker_run.sh` : démarrage.
 - `docker_stop.sh` : arrêt.
@@ -3826,6 +3843,7 @@ flowchart TB
 #### 4. Détail des trois niveaux de tests
 
 ##### 4.1 Tests unitaires
+
 Les tests unitaires vérifient le comportement individuel des composants sans dépendre d'une infrastructure complète.
 
 | Élément testé | Objectif |
@@ -3838,6 +3856,7 @@ Les tests unitaires vérifient le comportement individuel des composants sans d�
 | EmpruntService | Vérifier les règles métier isolées. |
 
 **Résultat déjà obtenu :**
+
 - 48 tests unitaires.
 - 121 assertions.
 
@@ -4413,6 +4432,7 @@ flowchart TD
 #### 6. Synthèse du parcours
 
 Le parcours utilisateur repose sur cinq étapes :
+
 1. **Accès :** ouverture de l'application et affichage de la connexion si nécessaire.
 2. **Authentification :** vérification des identifiants et création de la session.
 3. **Navigation :** accès au tableau de bord et aux rubriques de gestion.
@@ -4689,6 +4709,7 @@ Cette matrice représente les droits fonctionnels définis pour le projet. Leur 
 | ADM-10 | Déconnexion | La déconnexion nécessite un jeton CSRF valide. |
 
 **Points de vigilance :**
+
 - Le projet garantit que `ROLE_USER` est toujours inclus dans les rôles retournés par `User::getRoles()`.
 - `ROLE_ADMIN` donne accès aux fonctions d'administration.
 - La protection contre la suppression du dernier administrateur et l'auto-suppression ne doit pas être considérée comme acquise sans vérification du code.
@@ -4976,6 +4997,7 @@ sequenceDiagram
 | `emprunt` | id, date_emprunt, date_retour_prevue, date_retour_effective | Historique de l'emprunt |
 
 Relations :
+
 - Un livre peut avoir plusieurs emprunts successifs.
 - Un adhérent peut avoir plusieurs emprunts.
 - Un emprunt concerne un seul livre.
@@ -5243,4 +5265,6 @@ Exemple illustratif avant et après le retour :
 **Conclusion :** le retour est enregistré par `EmpruntService`. La date effective est renseignée, la transaction est validée et l'emprunt passe de l'état `EnCours` ou `EnRetard` à l'état `Retourne`. La traçabilité du prêt est conservée dans la base de données : l'enregistrement de l'emprunt n'est pas supprimé.
 
 ---
-
+<div align="center">
+  <sub>© 2026–2027 — Michael Lienhart | <a href="https://lienhartm.github.io/lm/">WebSite LM</a></sub>
+</div>

@@ -307,6 +307,7 @@ La sauvegarde SQL et l'archive applicative sont chiffrées. Pour les restaurer :
 5. restaurer le dump SQL dans une base de destination adaptée ;
 6. remettre en place les fichiers de l'application et ses dépendances ;
 7. vérifier la configuration, les migrations et le fonctionnement HTTP.
+   
 **Ne pas restaurer directement sur les bases de production sans avoir vérifié la destination et réalisé une sauvegarde préalable.** Une restauration peut remplacer ou écraser des données existantes.
 ### Limite actuelle de l'archive applicative
 Le script exclut `app/vendor`, `app/var`, `app/.git` et les répertoires de sauvegarde.
